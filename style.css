@@ -1,0 +1,182 @@
+/* -------------------------------------
+   1. Reset & Variables Générales
+------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #1d1e2c; /* Code Hexadécimal sombre */
+    background-color: #fcfcfc;
+    line-height: 1.6;
+}
+
+body {
+    background: url("./image/le.jpg") center/cover no-repeat;
+}
+
+body {
+    background: linear-gradient(to right, #ff0000, #0000ff); /* rouge → bleu */
+    background-attachment: fixed;  /* garde le fond visible au scroll */
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #ffffff; /* texte blanc */
+}
+
+/* Titre principal en blanc */
+.gallery-section h2 {
+    color: #ffffff;
+    text-shadow: 1px 1px 3px #000; /* léger contour pour lisibilité */
+}
+
+/* Descriptions sous les images en noir */
+.gallery-section p,
+.gallery-section h3 {
+    color: #000000;
+}
+
+.gallery-section h2 {
+    color: #ffffff !important; /* force le blanc */
+    text-shadow: 2px 2px 4px #000; /* contour noir pour lisibilité */
+}
+
+
+
+/* -------------------------------------
+   2. Header & Navigation (Flexbox)
+------------------------------------- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* RGBA pour la douceur de l'ombre */
+}
+
+.main-header h1 {
+    color: #002060; /* Bleu profond */
+    font-weight: 600;
+    font-size: 1.8rem;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #1d1e2c;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: #d62828; /* Rouge sur le survol */
+}
+
+/* -------------------------------------
+   3. Section Hero (Dégradé linéaire aux couleurs d'Haïti)
+------------------------------------- */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url("./image/lens.jpg");
+    background-size: cover;        /* occupe tout l’écran sans répétition */
+    background-position: center;   /* centrée */
+    background-repeat: no-repeat;  /* empêche la répétition */
+    background-attachment: fixed;  /* effet pro, image fixe au scroll */
+    min-height: 100vh;             /* pleine hauteur */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    text-align: center;
+    padding: 0 20px;
+}
+
+
+
+.hero-section h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+    margin-bottom: 35px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+}
+
+.btn-explore {
+    display: inline-block;
+    padding: 14px 35px;
+    background-color: #d62828; /* Rouge */
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.btn-explore:hover {
+    transform: translateY(-3px);
+    background-color: #b31b1b;
+}
+
+/* -------------------------------------
+   4. Section Galerie (Grid Layout)
+------------------------------------- */
+.gallery-section {
+    padding: 80px 8%;
+}
+
+.gallery-section h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #002060;
+    font-size: 2rem;
+}
+
+.gallery-grid {
+    display: grid;
+    /* Crée automatiquement 3 colonnes si l'écran est large, ou s'adapte sur mobile */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+    padding-bottom: 25px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover; /* Recadre proprement sans déformer l'image */
+}
+
+.card h3 {
+    margin: 20px 20px 10px 20px;
+    color: #002060;
+}
+
+.card p {
+    margin: 0 20px;
+    font-size: 0.95rem;
